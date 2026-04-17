@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, inital-scale=1.0" />
+<title></title>
+<style type="text/css">
+/* الألوان الأساسية: Pink #ffc1e3 و Deep Pink #d63384 */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #fff5f8; /* خلفية وردية فاتحة جداً */
+    color: #444;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #ffffff;
+    border-bottom: 3px solid #ffc1e3;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #d63384;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d63384;
+}
+
+.cart-icon {
+    cursor: pointer;
+    background: #ffc1e3;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(rgba(255, 193, 227, 0.5), rgba(255, 193, 227, 0.5)), 
+                url('https://unsplash.com');
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 { font-size: 3rem; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+
+.section-title {
+    text-align: center;
+    margin: 40px 0;
+    color: #d63384;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 0 5% 50px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.1);
+    text-align: center;
+    padding-bottom: 20px;
+    border: 1px solid #ffebf3;
+}
+
+.product-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.product-card h3 { margin: 15px 0; font-size: 1.2rem; }
+
+.price {
+    color: #d63384;
+    font-weight: bold;
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.add-btn {
+    background-color: #d63384;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover { background-color: #b0246b; }
+
+/* سلة المشتريات */
+.modal { display: none; position: fixed; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+.modal-content { background: white; margin: 10% auto; padding: 30px; width: 90%; max-width: 400px; border-radius: 15px; position: relative; }
+.close { position: absolute; left: 20px; top: 10px; font-size: 28px; cursor: pointer; }
+.checkout-btn { width: 100%; margin-top: 20px; background: #28a745; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; }
+
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر زينة للعبايات الخليجية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">زينة للعبايات</div>
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">التشكيلة الجديدة</a></li>
+                <li><a href="#">اتصلي بنا</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cartCount">0</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>فخامة العباءة الخليجية</h1>
+            <p>تألقي بأجمل التصاميم العصرية بألوان الأنوثة</p>
+            <button class="shop-now">تسوقي الآن</button>
+        </div>
+    </section>
+
+    <h2 class="section-title">أحدث العبايات الخليجية</h2>
+    <main id="productGrid" class="product-grid">
+        <!-- المنتجات تظهر هنا بواسطة JS -->
+    </main>
+
+    <!-- سلة المشتريات -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2 style="color: #d63384;">سلة مشترياتك</h2>
+            <div id="cartItems"></div>
+            <button class="checkout-btn">تأكيد الطلب</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<script type="text/javascript">
+(function() {
+// بيانات العبايات الخليجية
+const abayas = [
+    { id: 1, name: "عباية كلاسيك سوداء", price: 450, img: "https://unsplash.com" },
+    { id: 2, name: "عباية مطرزة بالورد", price: 600, img: "https://unsplash.com" },
+    { id: 3, name: "بشت ملكي فاخر", price: 750, img: "https://unsplash.com" },
+    { id: 4, name: "عباية بشت وردي", price: 520, img: "https://unsplash.com" }
+];
+
+let cart = [];
+
+// توليد بطاقات العبايات في الصفحة
+const grid = document.getElementById('productGrid');
+
+abayas.forEach(abaya => {
+    const card = `
+        <div class="product-card">
+            <img src="${abaya.img}" alt="${abaya.name}">
+            <h3>${abaya.name}</h3>
+            <span class="price">${abaya.price} ر.س</span>
+            <button class="add-btn" onclick="addToCart(${abaya.id})">إضافة للحقيبة</button>
+        </div>
+    `;
+    grid.innerHTML += card;
+});
+
+function addToCart(id) {
+    const item = abayas.find(a => a.id === id);
+    cart.push(item);
+    document.getElementById('cartCount').innerText = cart.length;
+    alert("تمت الإضافة بنجاح!");
+}
+
+function toggleCart() {
+    const modal = document.getElementById('cartModal');
+    modal.style.display = (modal.style.display === "block") ? "none" : "block";
+    updateCartUI();
+}
+
+function updateCartUI() {
+    const cartDiv = document.getElementById('cartItems');
+    if(cart.length === 0) {
+        cartDiv.innerHTML = "<p>سلتك فارغة حالياً</p>";
+    } else {
+        cartDiv.innerHTML = cart.map(i => `<p>• ${i.name} - ${i.price} ر.س</p>`).join('');
+    }
+}
+
+})();
+</script>
+</body>
+</html>
